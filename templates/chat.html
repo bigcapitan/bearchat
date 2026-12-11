@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>bearchat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='logo.png') }}" type="image/x-icon">
+</head>
+<body data-username="{{ username }}" data-avatar="{{ user_avatar|default('🐻') }}"></body>
+    <div class="messenger-layout">
+        <!-- Основная область чата слева -->
+        <section class="chat-main">
+            <header class="chat-header">
+                <div>
+                    <h2 id="active-chat-title" class="active-chat-title">Общий чат</h2>
+                    <p id="active-chat-subtitle" class="active-chat-subtitle">Сообщений для всех участников</p>
+                </div>
+               <div class="current-user-box">
+    <button type="button" id="my-avatar-btn" class="my-avatar-btn" title="Выбрать аватарку">{{ user_avatar|default('🐻') }}</button>
+    <span class="current-username">{{ username }}</span>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Выйти</a>
+
+    <div id="avatar-picker-menu" class="avatar-picker-menu hidden">
+        <div class="avatar-picker-title">Выбери эмодзи</div>
+        <div id="avatar-options" class="avatar-options"></div>
+    </div>
+</div>
+            </header>
+
+            <main id="messages-area" class="messages-area"></main>
+
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Написать сообщение в общий чат..." autocomplete="off" required>
+                <button type="submit" class="send-btn">Отправить</button>
+            </form>
+        </section>
+
+        <!-- Боковая панель справа: логотип, название, поиск, общий чат и лички -->
+        <aside class="chat-sidebar">
+            <div class="sidebar-brand">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Логотип bearchat" class="sidebar-logo">
+                <span class="sidebar-title">bearchat</span>
+            </div>
+
+            <div class="sidebar-search">
+                <input type="text" id="user-search" class="search-input" placeholder="Поиск по никнейму..." autocomplete="off">
+            </div>
+
+            <div class="sidebar-section-label">Чаты</div>
+            <button type="button" id="general-chat-btn" class="chat-item active">
+                <span class="chat-avatar general-avatar">#</span>
+                <span class="chat-item-name">Общий чат</span>
+            </button>
+
+            <div class="sidebar-section-label">Личные сообщения</div>
+            <div id="users-list" class="users-list"></div>
+            <div class="sidebar-footer">
+            <button type="button" id="open-settings-btn" class="settings-open-btn">
+                ⚙️ Настройки
+            </button>
+</div>
+        </aside>
+    </div>
+
+    
+    <div id="settings-modal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div id="settings-backdrop" class="settings-backdrop"></div>
+    <div class="settings-dialog">
+        <div class="settings-dialog-header">
+            <h3 id="settings-modal-title">Настройки</h3>
+            <button type="button" id="close-settings-btn" class="settings-close-btn" title="Закрыть">✕</button>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-section-title">Твой эмодзи-аватар</div>
+            <div id="settings-avatar-grid" class="settings-avatar-grid"></div>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-section-title">Чат и интерфейс</div>
+
+            <label class="settings-toggle-row">
+                <span>Показывать «Отправлено / Прочитано»</span>
+                <input type="checkbox" id="toggle-read-status" checked>
+            </label>
+
+            <label class="settings-toggle-row">
+                <span>Плавные анимации сообщений</span>
+                <input type="checkbox" id="toggle-animations" checked>
+            </label>
+
+            <label class="settings-toggle-row">
+                <span>Звук при новом сообщении</span>
+                <input type="checkbox" id="toggle-sound" checked>
+            </label>
+        </div>
+
+        <div class="settings-dialog-footer">
+            <a href="{{ url_for('logout') }}" class="logout-btn">Выйти из аккаунта</a>
+            <button type="button" id="done-settings-btn" class="settings-done-btn">Готово</button>
+        </div>
+    </div>
+</div>
+</body>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+
+</html>

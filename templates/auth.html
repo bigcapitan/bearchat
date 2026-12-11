@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>bearchat — Вход</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Логотип bearchat" class="logo-img">
+            <h1 class="brand-title">bearchat</h1>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="error">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="action" id="form-action" value="login">
+            <input type="text" name="username" placeholder="Никнейм" required>
+            <input type="password" name="password" placeholder="Пароль" required>
+            <button type="submit" id="submit-btn">Войти</button>
+        </form>
+
+        <span class="toggle" onclick="toggleMode()" id="toggle-text">Нет аккаунта? Зарегистрироваться</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
